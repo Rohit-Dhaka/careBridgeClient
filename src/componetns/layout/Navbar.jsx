@@ -29,8 +29,8 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center">
 
-          <Link to="/" className="text-2xl font-bold">
-            Logo
+          <Link to="/" className="text-2xl font-bold text-[#0EBE7F]">
+            CareBridge
           </Link>
 
           {/* Desktop Menu */}
@@ -43,7 +43,7 @@ const Navbar = () => {
 
                   <NavLink
                     to={item.path}
-                    className="flex items-center gap-1 font-medium hover:text-blue-600"
+                    className="flex items-center  gap-1 font-medium hover:text-[#0EBE7F]"
                   >
                     {item.name}
 
@@ -62,7 +62,7 @@ const Navbar = () => {
                         <Link
                           key={index}
                           to={dropItem.path}
-                          className="block px-4 py-3 hover:bg-blue-600 hover:text-white transition"
+                          className="block px-4 py-3 hover:bg-[#0EBE7F] hover:text-white transition"
                         >
                           {dropItem.name}
                         </Link>
@@ -78,7 +78,7 @@ const Navbar = () => {
 
             <Link
               to="/login"
-              className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700"
+              className="bg-[#0EBE7F] text-white px-5 py-2 rounded-lg "
             >
               Login
             </Link>
@@ -89,7 +89,7 @@ const Navbar = () => {
           {show && (
             <div className="fixed inset-0 bg-white z-40 flex flex-col justify-center items-center lg:hidden">
 
-              <ul className="flex flex-col gap-6 text-xl">
+              <ul className="flex flex-col gap-6 text-xl items-center">
 
                 {navLinks.map((item, i) => (
                   <li key={i}>
@@ -109,7 +109,7 @@ const Navbar = () => {
               <Link
                 to="/login"
                 onClick={() => setShow(false)}
-                className="mt-8 bg-blue-600 text-white px-6 py-2 rounded-lg"
+                className="mt-8 bg-[#0EBE7F] text-white px-6 py-2 rounded-lg"
               >
                 Login
               </Link>

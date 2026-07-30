@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+@config "../tailwind.config.js";
+
+.input {
+  @apply w-full font-normal font-Outfit text-[#92929D] py-2 px-4 border border-[#92929D]  border-solid rounded-sm  outline-none ;
+}
+.container {
+  @apply max-w-[1140px] mx-auto px-4 ;
+}
+
+
+.btn-primary {
+  @apply bg-[#0EBE7F] font-Outfit rounded-lg text-white w-full py-3 cursor-pointer;
+}
+
+.label{
+    @apply text-black ;
+}
+.body-text {
+  @apply text-gray-700 text-center;
+}
+
+.container-center {
+  @apply min-h-screen flex items-center justify-center bg-gray-100 px-4;
+}
+
+.heading {
+  @apply text-3xl font-bold text-gray-900;
+}
+
+.sub-heading {
+  @apply mt-2 text-gray-500;
+}

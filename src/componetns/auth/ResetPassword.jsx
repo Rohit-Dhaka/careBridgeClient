@@ -1,16 +1,18 @@
 import { useState } from "react"
 import { useAuth } from "../../context/authContext"
 import toast from "react-hot-toast";
+import { Link } from "react-router-dom";
+import { ArrowLeft, Eye } from "lucide-react";
 
 
 const ResetPassword = () => {
-    const [formDate, setFormDate] = useState({email:localStorage.getItem('email') || "" , newPassword:"",confirmPassword:""})
+    const [formData, setFormDate] = useState({email:localStorage.getItem('email') || "" , newPassword:"",confirmPassword:""})
     const {passwordReset} = useAuth();
     
     const handleSubmit = async (e) =>{
         e.preventDefault();
         try{
-            const res = await passwordReset(formDate)
+            const res = await passwordReset(formData)
             toast.success(res.data.message)
             setFormDate({email:"", newPassword:"",confirmPassword:""})
 
@@ -20,24 +22,86 @@ const ResetPassword = () => {
         }
     }
   return (
-    <section>
-        <div className="container">
-            <form onSubmit={handleSubmit}> 
-                <input type="text" placeholder="New Password" value={formDate.newPassword} onChange={(e) => setFormDate({...formDate,newPassword:e.target.value})} />
-                <input type="text" placeholder="Confirm Password" value={formDate.confirmPassword} onChange={(e) => setFormDate({...formDate,confirmPassword:e.target.value})} />
-                <input type="submit" value="Set password" />
-            </form>
+
+      <section className="min-h-screen   ">
+      <div className="container ">
+        <div className="flex gap-2 items-center">
+
+        <Link to='/home' className=" flex gap-2  pt-15 font-medium text-[#0EBE7F] "> <ArrowLeft/> Back to home  </Link>
         </div>
+        
+        
+        
+        <div className="sm:w-[420px] w-full mx-auto pt-6">
+          <h2 className=" font-Outfit text-[36px] text-center  font-medium pb-4">
+            Reset Password
+          </h2>
+          <p className="body-text pb-4 ">Create a new password for your account..</p>
+          <form onSubmit={handleSubmit} className="space-y-4 ">
+          
+
+
+            
+           
+            
+              <div className="flex gap-2 input">
+                <Eye/>
+              
+              <input
+            type="password"
+            placeholder="Enter new password"
+            value={formData.newPassword}
+            onChange={(e) =>
+              setFormDate({
+                ...formData,
+                newPassword: e.target.value,
+              })
+            }
+            className=" outline-none w-full"
+            required
+          />
+              </div>
+
+                      <div className="flex gap-2 input">
+                <Eye/>
+              
+                <input
+                  type="password"
+                  placeholder="Enter your Confirm Password"
+                  value={formData.confirmPassword}
+                  onChange={(e) =>
+                    setFormDate({
+                      ...formData,
+                      confirmPassword: e.target.value,
+                    })
+                  }
+                  className=" outline-none w-full"
+                  required
+                />
+              </div>
+
+            
+              
+            
+         
+            <input type="submit" value="Set Password" className="btn-primary" />
+          </form>
+          <p className="body-text pt-4">
+             Don't have an account?{" "}
+            <Link
+              to="/login"
+              className="text-[#0EBE7F] font-semibold hover:underline"
+            >
+              Create Account
+            </Link>
+          </p>
+        </div>
+      </div>
     </section>
+
+
   )
 }
 
 export default ResetPassword 
 
-Date: 28 July,2026
-Mood:Good 
-Gratitude: i am greateful to almost complete authintion task 
-Highlight of the day: Today i woke up at 6:34. findin moring routing. or i start to working on careBridge project all day or i almost complete this. in afternoon mummy,papa or anjiyl going to mehandipur . or i contione my projects. 
-Thoughs: i feel today i really better as compare to yesday. today i my 6 day. in this day i see lot of change in my self. my mind are programe. or i feel do work every time when i wast my time i discomfort.
-Mistake: i become a little angery
-Correct above sentens or make it readable or add some line in thouhgs sectoion
